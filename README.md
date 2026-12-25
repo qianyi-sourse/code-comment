@@ -1,23 +1,25 @@
+**English** | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Español](./README.es.md) | [Français](./README.fr.md) | [Deutsch](./README.de.md) | [Русский](./README.ru.md) | [Português](./README.pt.md)
+
 # `code-comment` Skill
 
-跨语言、符合主流语言惯例的 AI 编程注释 Skill，支持自动触发与 `/code-comment` 显式调用，内置 Windows / macOS / Linux 零依赖安装脚本。
+An idiomatic, multi-language AI coding skill for writing documentation and inline comments. Supports both automatic activation during code edits and explicit `/code-comment` invocation, with zero-dependency installers for Windows, macOS, and Linux.
 
-## 特性
+## Features
 
-- **主流语言全覆盖（按需加载）**：
-  - Web / 前端：JavaScript (JSDoc)、TypeScript (TSDoc)、JSX/TSX、Vue、HTML、CSS/SCSS/Less
-  - JVM / .NET：Java (Javadoc)、Kotlin (KDoc)、C# (XML Doc)
-  - 系统语言：Go (GoDoc)、Rust (Rustdoc)、C / C++ (Doxygen)
-  - 脚本与动态语言：Python (Google / NumPy / Sphinx)、PHP (PHPDoc)、Ruby (YARD)、Swift (DocC)
-  - Shell / 数据与配置：Bash/POSIX Shell、PowerShell (Comment-Based Help)、SQL、YAML / TOML / Dockerfile
-  - 未列出语言提供通用兜底规则
-- **全量注释 + 尊重项目惯例**：
-  - 自动触发：新增或修改代码时，自动为触碰到的类、接口、函数、方法补齐文档注释与关键行内注释，不改动无关旧代码。
-  - 显式调用：输入 `/code-comment`（可附文件路径、目录或符号名）对指定范围或当前变更集中补全注释。
-  - 风格与自然语言优先遵循当前文件/项目既有惯例；新文件或无既有注释时默认使用简体中文。
-- **多 Agent 适配**：支持 Antigravity、Agent Skills 通用目录（`~/.agents/skills`）、Claude Code、Codex、Cursor，支持全局与项目级安装。
+- **Mainstream language coverage (progressive loading)**:
+  - **Web / Frontend**: JavaScript (JSDoc), TypeScript (TSDoc), JSX/TSX, Vue, HTML, CSS/SCSS/Less
+  - **JVM / .NET**: Java (Javadoc), Kotlin (KDoc), C# (XML Doc)
+  - **Systems**: Go (GoDoc), Rust (Rustdoc), C / C++ (Doxygen)
+  - **Scripting & Dynamic**: Python (Google / NumPy / Sphinx), PHP (PHPDoc), Ruby (YARD), Swift (DocC)
+  - **Shell / Data & Config**: Bash/POSIX Shell, PowerShell (Comment-Based Help), SQL, YAML / TOML / Dockerfile
+  - Includes a general fallback rubric for unlisted languages
+- **Complete comments that respect existing conventions**:
+  - **Auto-triggered**: automatically adds and updates doc comments and key inline comments for classes, interfaces, structs, functions, and methods added or modified in the current edit, without touching unrelated code.
+  - **Explicit `/code-comment`**: run `/code-comment` (optionally with a file, directory, or symbol) to document specific targets or uncommitted changes.
+  - **Style & language precedence**: follows existing project/file comment conventions and natural language first; defaults to Simplified Chinese for new files with no existing comments.
+- **Multi-agent support**: works with Antigravity, the Agent Skills standard directory (`~/.agents/skills`), Claude Code, Codex, and Cursor in both global and project scopes.
 
-## 目录结构
+## Repository Structure
 
 ```text
 code-comment/
@@ -32,61 +34,68 @@ code-comment/
 │           └── shell-data-config.md
 ├── install.ps1          # Windows (PowerShell 5.1 / 7+)
 ├── install.sh           # macOS / Linux (POSIX sh)
-└── README.md
+└── README*.md
 ```
 
-## 安装方法
+## Installation
+
+Clone the repository first:
+
+```bash
+git clone https://github.com/qianyi-sourse/code-comment.git
+cd code-comment
+```
 
 ### Windows (PowerShell)
 
 ```powershell
-# 自动探测本机已安装工具并交互确认（默认复制安装）
+# Auto-detect installed tools and confirm interactively (copy mode by default)
 .\install.ps1
 
-# 非交互一键安装到自动探测的全部工具
+# Non-interactive install to all detected tools
 .\install.ps1 -Yes
 
-# 指定目标工具（可选：antigravity, agents, claude, codex, cursor, all）
+# Install to specific targets (antigravity, agents, claude, codex, cursor, all)
 .\install.ps1 -Target antigravity,claude -Yes
 
-# 项目级安装（安装到指定项目的 .agents/skills/ 等目录）
+# Project-level install
 .\install.ps1 -Scope project -ProjectDir D:\work\my-repo -Target antigravity -Yes
 
-# 软链接/目录联接安装（便于 git pull 后实时生效）
+# Symlink / NTFS junction install (reflects git pull immediately)
 .\install.ps1 -Target antigravity -Link -Yes
 
-# 卸载
+# Uninstall
 .\install.ps1 -Target antigravity -Uninstall -Yes
 ```
 
 ### macOS / Linux (Shell)
 
 ```bash
-# 首次运行如无执行权限
+# Ensure execute permission if needed
 chmod +x ./install.sh
 
-# 自动探测本机已安装工具并交互确认（默认复制安装）
+# Auto-detect installed tools and confirm interactively (copy mode by default)
 ./install.sh
 
-# 非交互一键安装到自动探测的全部工具
+# Non-interactive install to all detected tools
 ./install.sh -y
 
-# 指定目标工具（支持逗号分隔或重复 --target）
+# Install to specific targets (comma-separated or repeated --target)
 ./install.sh --target antigravity,claude -y
 
-# 项目级安装
+# Project-level install
 ./install.sh --scope project --project /path/to/repo --target antigravity -y
 
-# 软链接安装
+# Symlink install
 ./install.sh --target antigravity --link -y
 
-# 卸载
+# Uninstall
 ./install.sh --target antigravity --uninstall -y
 ```
 
-## 支持的目标路径
+## Supported Targets
 
-| Target | 全局路径 (`global`) | 项目级路径 (`project`) |
+| Target | Global Path (`global`) | Project Path (`project`) |
 | :--- | :--- | :--- |
 | `antigravity` | `~/.gemini/config/skills/code-comment` | `<project>/.agents/skills/code-comment` |
 | `agents` | `~/.agents/skills/code-comment` | `<project>/.agents/skills/code-comment` |
@@ -94,12 +103,12 @@ chmod +x ./install.sh
 | `codex` | `~/.codex/skills/code-comment` | `<project>/.codex/skills/code-comment` |
 | `cursor` | `~/.cursor/skills/code-comment` | `<project>/.cursor/skills/code-comment` |
 
-> 同一次安装中映射到相同目录的目标会自动去重。
+> Targets resolving to the same directory in a single run are automatically deduplicated.
 
-## 使用方式
+## Usage
 
-- **自动生效**：正常让 AI 编写或修改代码时，Skill 会按语言习惯自动补充与更新注释。
-- **显式调用**：
-  - `/code-comment` — 为当前未提交改动（`git diff`）或刚修改的文件补全注释
-  - `/code-comment src/utils/parser.ts` — 为指定文件补全全部符号的文档与关键行内注释
-  - `/code-comment src/services/` — 为指定目录补全注释
+- **Automatic**: edit or write code as usual; the skill automatically adds and updates idiomatic comments for touched symbols and key branches.
+- **Explicit slash command**:
+  - `/code-comment` — document current uncommitted changes (`git diff`) or recently edited files
+  - `/code-comment src/utils/parser.ts` — document all symbols and key branches in a file
+  - `/code-comment src/services/` — document all files under a directory
